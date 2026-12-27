@@ -1,0 +1,712 @@
+{
+  "info": {
+    "name": "Automation Exercise API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Products & Brands",
+      "item": [
+        {
+          "name": "API 1 - Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productsList"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.test('responseCode = 200', () => pm.expect(res.responseCode).to.eql(200));",
+                  "pm.test('ada data products', () => pm.expect(res).to.have.property('products'));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "API 2 - POST Products List (negatif)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "productsList"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.test('responseCode = 405', () => pm.expect(res.responseCode).to.eql(405));",
+                  "pm.test('message sesuai', () => pm.expect(res.message).to.eql(\"This request method is not supported.\"));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "API 3 - Get All Brands",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/brandsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "brandsList"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.test('responseCode = 200', () => pm.expect(res.responseCode).to.eql(200));",
+                  "pm.test('ada data brands', () => pm.expect(res).to.have.property('brands'));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "API 4 - PUT Brands List (negatif)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/brandsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "brandsList"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.test('responseCode = 405', () => pm.expect(res.responseCode).to.eql(405));",
+                  "pm.test('message sesuai', () => pm.expect(res.message).to.eql(\"This request method is not supported.\"));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "API 5 - Search Product",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/searchProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "searchProduct"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "search_product",
+                  "value": "tshirt",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.test('responseCode = 200', () => pm.expect(res.responseCode).to.eql(200));",
+                  "pm.test('ada data products', () => pm.expect(res).to.have.property('products'));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "API 6 - Search tanpa parameter (negatif)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/searchProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "searchProduct"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.test('responseCode = 400', () => pm.expect(res.responseCode).to.eql(400));",
+                  "pm.test('message sesuai', () => pm.expect(res.message).to.eql(\"Bad request, search_product parameter is missing in POST request.\"));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 User Account (jalankan berurutan)",
+      "item": [
+        {
+          "name": "API 11 - Register User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/createAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "createAccount"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "QA Tester",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "5",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1995",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "QA",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Tester",
+                  "type": "text"
+                },
+                {
+                  "key": "company",
+                  "value": "PT Contoh",
+                  "type": "text"
+                },
+                {
+                  "key": "address1",
+                  "value": "Jl. Contoh No. 1",
+                  "type": "text"
+                },
+                {
+                  "key": "address2",
+                  "value": "Blok A",
+                  "type": "text"
+                },
+                {
+                  "key": "country",
+                  "value": "India",
+                  "type": "text"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "15310",
+                  "type": "text"
+                },
+                {
+                  "key": "state",
+                  "value": "Banten",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Tangerang Selatan",
+                  "type": "text"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "081200000000",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.test('responseCode = 201', () => pm.expect(res.responseCode).to.eql(201));",
+                  "pm.test('message sesuai', () => pm.expect(res.message).to.eql(\"User created!\"));"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('email', `qa.${Date.now()}@example.com`);"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "API 7 - Login Valid",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.test('responseCode = 200', () => pm.expect(res.responseCode).to.eql(200));",
+                  "pm.test('message sesuai', () => pm.expect(res.message).to.eql(\"User exists!\"));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "API 8 - Login tanpa email (negatif)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.test('responseCode = 400', () => pm.expect(res.responseCode).to.eql(400));",
+                  "pm.test('message sesuai', () => pm.expect(res.message).to.eql(\"Bad request, email or password parameter is missing in POST request.\"));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "API 9 - DELETE Verify Login (negatif)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.test('responseCode = 405', () => pm.expect(res.responseCode).to.eql(405));",
+                  "pm.test('message sesuai', () => pm.expect(res.message).to.eql(\"This request method is not supported.\"));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "API 10 - Login Invalid (negatif)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verifyLogin"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "email",
+                  "value": "tidakada.{{email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "salah123",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.test('responseCode = 404', () => pm.expect(res.responseCode).to.eql(404));",
+                  "pm.test('message sesuai', () => pm.expect(res.message).to.eql(\"User not found!\"));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "API 14 - Get User Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/getUserDetailByEmail?email={{email}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "getUserDetailByEmail"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "{{email}}"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.test('responseCode = 200', () => pm.expect(res.responseCode).to.eql(200));",
+                  "pm.test('ada data user', () => pm.expect(res).to.have.property('user'));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "API 13 - Update User",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/updateAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "updateAccount"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "QA Tester Update",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "5",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1995",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "QA",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Tester",
+                  "type": "text"
+                },
+                {
+                  "key": "company",
+                  "value": "PT Contoh Update",
+                  "type": "text"
+                },
+                {
+                  "key": "address1",
+                  "value": "Jl. Contoh No. 1",
+                  "type": "text"
+                },
+                {
+                  "key": "address2",
+                  "value": "Blok A",
+                  "type": "text"
+                },
+                {
+                  "key": "country",
+                  "value": "India",
+                  "type": "text"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "15310",
+                  "type": "text"
+                },
+                {
+                  "key": "state",
+                  "value": "Banten",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Tangerang Selatan",
+                  "type": "text"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "081200000000",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.test('responseCode = 200', () => pm.expect(res.responseCode).to.eql(200));",
+                  "pm.test('message sesuai', () => pm.expect(res.message).to.eql(\"User updated!\"));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "API 12 - Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/deleteAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deleteAccount"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const res = pm.response.json();",
+                  "pm.test('responseCode = 200', () => pm.expect(res.responseCode).to.eql(200));",
+                  "pm.test('message sesuai', () => pm.expect(res.message).to.eql(\"Account deleted!\"));"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://automationexercise.com/api"
+    },
+    {
+      "key": "email",
+      "value": "qa.default@example.com"
+    },
+    {
+      "key": "password",
+      "value": "Test12345"
+    }
+  ]
+}
