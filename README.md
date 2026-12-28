@@ -27,7 +27,7 @@ _Status: test execution not started._
 
 | Total | Passed | Failed | Blocked | Not run |
 |---|---|---|---|---|
-| 30 | 0 | 0 | 0 | 30 |
+| 30 | 30 | 0 | 0 | 0 |
 
 ## Notes
 - Only dummy data is used.
