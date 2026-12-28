@@ -1,4 +1,3 @@
-# manual-testing-ecommerce
 Testing QA Manual E-Commerce
 # Manual Testing: E-commerce Demo Website
 
